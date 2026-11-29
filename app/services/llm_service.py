@@ -35,3 +35,19 @@ async def generate_estimation(transcription: str) -> dict:
         "model": settings.LLM_MODEL,
         "provider": settings.LLM_PROVIDER,
     }
+
+async def generate_estimation_stream(transcription: str):
+    system_prompt = build_system_prompt()
+    
+    stream = client.chat.completions.create(
+        model=settings.LLM_MODEL,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": transcription},
+        ],
+        stream=True,
+    )
+    for chunk in stream:
+        content = chunk.choices[0].delta.content
+        if content:
+            yield content

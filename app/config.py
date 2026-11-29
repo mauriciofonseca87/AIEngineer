@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "gpt-4o-mini"
     APP_ENV: str = "development"
     LOG_LEVEL: str = "DEBUG"
+    ESTIMATOR_API_BASE_URL: str = "http://localhost:8000"
 
     class Config:
         env_file = ".env"
